@@ -1,0 +1,14 @@
+# Competition data and annotations: confidential, never versioned
+data/
+*.csv
+*.xlsx
+*.parquet
+*.pkl
+*.gz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env

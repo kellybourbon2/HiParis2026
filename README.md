@@ -1,6 +1,6 @@
 # HiParis2026
 
-ClearSignal is a static concept website for a live-speech fact-checking product. It is built with plain HTML, CSS, and JavaScript and can be hosted on GitHub Pages.
+SubtitlesForTruth is a static concept website for a live-speech fact-checking product. It is built with plain HTML, CSS, and JavaScript and can be hosted on GitHub Pages.
 
 ## Publish on GitHub Pages
 

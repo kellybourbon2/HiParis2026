@@ -1,4 +1,4 @@
-/* ClearSignal concept site
+/* SubtitlesForTruth concept site
  * --------------------------------------------------------------
  * CLIP: the YouTube video used in the demo.
  *   start / end: seconds into the YouTube video for the ~30 s extract.
@@ -107,7 +107,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
   const items = [
     { q: "“Frankly, we did win this election.”", v: "false", c: "Joe Biden won 306 electoral votes to 232. Results were certified by all 50 states.", s: "archives.gov · fec.gov" },
     { q: "“We want all voting to stop.”", v: "misleading", c: "Voting had already ended. Counting ballots cast on time always continues after election night.", s: "eac.gov · ncsl.org" },
-    { q: "“This is an embarrassment to our country.”", v: "opinion", c: "An opinion, not a factual claim, so ClearSignal doesn't check it.", s: "no check needed" }
+    { q: "“This is an embarrassment to our country.”", v: "opinion", c: "An opinion, not a factual claim, so SubtitlesForTruth doesn't check it.", s: "no check needed" }
   ];
   let i = 0;
   const card = $("#hero-card"), badge = $("#hero-badge");
@@ -447,7 +447,7 @@ $$("[data-source]").forEach((b) => b.addEventListener("click", () => {
 const MODE_CAPTIONS = {
   browser: "Web: you installed the extension, and fact-checks open in a side panel next to the video.",
   social: "Social: with the extension installed, a correction sheet slides up over the video in your feed.",
-  tv: "TV: the channel chose to use the ClearSignal mic, and corrections share the screen with the speech."
+  tv: "TV: the channel chose to use the SubtitlesForTruth mic, and corrections share the screen with the speech."
 };
 $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
   demo.mode = b.dataset.mode;
@@ -457,7 +457,7 @@ $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
 }));
 
 /* ---- Opt-in switch: the viewer decides ---- */
-const OFF_CAPTION = "ClearSignal is off: no extension, no overlay. The video plays exactly as published.";
+const OFF_CAPTION = "SubtitlesForTruth is off: no extension, no overlay. The video plays exactly as published.";
 demo.on = true;
 function setOn(on) {
   demo.on = on;

@@ -16,18 +16,6 @@ Description:
        student reproduces it, NOT agreement with the hidden target.
     2. Student: word/char TF-IDF + SVD + OOF sparse Ridge, theme densities, session-day context,
        two LightGBM branches ("semantic" without nrc/ctx inputs, and "full").
-
-    V4 fixes vs earlier versions:
-    - Positional indexing bugs: inputs are reset to a RangeIndex; groups use positional indices.
-    - Removed `speech_pos_in_day` (defined differently in train vs test).
-    - Semantic Ridge used in the OOF blend is now fitted out-of-fold (no in-sample leakage).
-    - LightGBM early stopping uses an inner split of the training fold, not the OOF fold.
-    - No external lexicons (V3 dependency and licensing issue removed); no Valence->Arousal chain
-      (V3 arousal was anti-correlated with V2 on test).
-    - NEW Arousal register layer (round thresholds/shifts set by hand, not tuned on the leaderboard):
-        procedural formula (frequent masked template, no '!')  -> shifted down
-        short interjection (<= 6 words with '!' or '?')        -> shifted up
-        debate speech                                          -> unchanged
 """
 
 from __future__ import annotations

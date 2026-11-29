@@ -19,3 +19,12 @@ python -m http.server 8000
 Then open http://localhost:8000.
 
 The demo embeds ABC News' "President Trump's election night remarks" and syncs scripted fact-check cards to it. Clip timing is set in the `CLIP` / `LINES` config at the top of `script.js`. The site is a concept prototype: the corrections cite real sources, but it does not perform live transcription or web research.
+
+## Prediction models (Hi!ckathon #7 leaderboard)
+
+| Target | Code | Leaderboard (CCC) |
+|---|---|---|
+| Valence | `valence/valence_model.ipynb`: lexical pseudo-label distilled into a TF-IDF ridge | 0.47 |
+| Arousal | `arousal/emotion_pipeline_v4.py`: heuristic teacher, distillation and speech registers | 0.62 |
+
+See each folder for usage, including the 10,000-row live mode.

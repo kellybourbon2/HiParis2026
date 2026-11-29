@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f9f8f3">
+    <meta name="description" content="ClearSignal: live speech-to-text fact-checking for political speeches on TV, the web and social media, sourced only from an independently validated registry.">
+    <title>ClearSignal — Live fact-checking for live speech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ClearSignal home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>clear<span class="brand-light">signal</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#demo">Live demo</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#hardware">The mic</a>
+        <a href="#everywhere">TV · Web · Social</a>
+        <a href="#sources">Trusted sources</a>
+      </nav>
+      <a class="header-cta" href="#demo">Watch it work <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero page-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> LIVE SPEECH · LIVE FACTS</div>
+          <h1 id="hero-title">They say it live.<br>We check it <span class="headline-accent">live.</span></h1>
+          <p class="hero-description">ClearSignal listens to political speeches as they happen, turns them into text, and sends an AI agent to check every factual claim, using only sources validated by independent organisations. When a claim is false, the correction appears on screen, next to the speaker, within seconds.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#demo">See the Trump demo <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>~2.5 s</dt><dd>from spoken claim to on-screen correction</dd></div>
+            <div><dt>100%</dt><dd>of verdicts cite a registry source</dd></div>
+            <div><dt>3</dt><dd>channels: TV, browser, social</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-tv">
+            <div class="hero-tv-screen">
+              <div class="hero-live"><span class="live-dot"></span> LIVE</div>
+              <div class="hero-speaker"><div class="h-head"></div><div class="h-body"></div><div class="h-podium"><div class="h-mic"><i class="mic-led"></i></div></div></div>
+              <div class="hero-caption" id="hero-caption">“Frankly, we did win this election.”</div>
+            </div>
+            <div class="hero-card" id="hero-card">
+              <span class="badge v-false" id="hero-badge">✕ FALSE</span>
+              <p id="hero-correction">Joe Biden won 306 electoral votes to 232. Results were certified by all 50 states.</p>
+              <small id="hero-source">archives.gov · cisa.gov</small>
+            </div>
+          </div>
+          <div class="hero-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <!-- DEMO -->
+      <section class="demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="page-wrap">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow light"><span class="section-index">01</span> INTERACTIVE DEMO</div>
+              <h2 id="demo-title">Election night, 2020.<br><span class="headline-accent">Checked in real time.</span></h2>
+            </div>
+            <p class="section-intro">Press play. Donald Trump's election-night remarks (ABC News) stream through ClearSignal: speech becomes text, claims are detected, the agent searches trusted sources, and corrections appear beside the video.</p>
+          </div>
+
+          <div class="demo-toolbar">
+            <div class="toolbar-group">
+              <button class="play-button" id="play-btn" type="button"><span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play the speech</span></button>
+              <button class="ghost-button" id="restart-btn" type="button">↺ Restart</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="controls-label">WATCH ON</span>
+              <div class="seg" role="group" aria-label="Viewing channel">
+                <button type="button" class="seg-btn is-on" data-mode="tv" aria-pressed="true">▰ TV</button>
+                <button type="button" class="seg-btn" data-mode="browser" aria-pressed="false">⌘ Web extension</button>
+                <button type="button" class="seg-btn" data-mode="social" aria-pressed="false">◎ Social</button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <span class="controls-label">SOURCE</span>
+              <div class="seg" role="group" aria-label="Video source">
+                <button type="button" class="seg-btn is-on" data-source="video" aria-pressed="true">Real clip</button>
+                <button type="button" class="seg-btn" data-source="sim" aria-pressed="false">Simulation</button>
+              </div>
+            </div>
+          </div>
+          <p class="mode-caption" id="mode-caption" aria-live="polite">TV: the ClearSignal mic feeds the broadcaster's overlay, so corrections share the screen with the speech.</p>
+
+          <div class="device" id="device" data-mode="tv">
+            <div class="chrome chrome-browser" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">🔒 news-live.example/election-night-2020</span>
+              <span class="ext-icon" title="ClearSignal extension"><span class="mini-mark"><i></i><i></i><i></i></span></span>
+            </div>
+            <div class="chrome chrome-social" aria-hidden="true">
+              <span class="notch"></span>
+              <span class="social-head"><b>ABC News</b> · Election night remarks <span class="social-live">LIVE</span></span>
+            </div>
+
+            <div class="device-body">
+              <div class="screen">
+                <div class="video-wrap">
+                  <div id="yt-player" class="yt-player"></div>
+                  <div class="sim-stage" id="sim-stage" hidden>
+                    <div class="sim-lights"></div>
+                    <div class="sim-flags"><i></i><i></i><i></i><i></i></div>
+                    <div class="sim-speaker"><div class="s-head"></div><div class="s-body"></div></div>
+                    <div class="sim-podium"><div class="sim-mic"><i class="mic-led" id="sim-led"></i></div><span>SIMULATION</span></div>
+                    <div class="sim-lower"><b>DONALD TRUMP</b><span>Election night remarks · Washington, D.C. · 4 Nov 2020</span></div>
+                  </div>
+                  <div class="video-notice" id="video-notice" hidden></div>
+                  <div class="screen-alert" id="screen-alert" aria-hidden="true"></div>
+                  <div class="live-caption" id="live-caption" aria-live="off"></div>
+                </div>
+              </div>
+
+              <aside class="panel" aria-label="ClearSignal fact-check panel">
+                <div class="panel-head">
+                  <span class="fact-brand"><span class="mini-mark"><i></i><i></i><i></i></span> CLEARSIGNAL</span>
+                  <span class="status-pill" id="status-pill"><span></span> <b>Standby</b></span>
+                </div>
+                <div class="agent-console" id="agent-console" aria-label="Agent activity log"><div class="log-line muted">› waiting for audio…</div></div>
+                <div class="feed" id="feed" aria-live="polite">
+                  <div class="feed-empty" id="feed-empty">
+                    <div class="empty-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                    <p>Fact-checks appear here as claims are spoken.</p>
+                  </div>
+                </div>
+                <div class="panel-foot"><span>Clip <b id="clip-clock">00:00</b></span><span>Registry v1.4 · 248 sources</span></div>
+              </aside>
+            </div>
+            <div class="tv-stand" aria-hidden="true"><span class="tv-box"><i class="mic-led"></i> CLEARSIGNAL MIC → HDMI OVERLAY</span></div>
+          </div>
+
+          <div class="pipeline-live" aria-label="Pipeline status">
+            <div class="pl-node" data-stage="capture"><span class="pl-ico">◉</span><b>Capture</b><small>mic / tab audio</small></div>
+            <div class="pl-node" data-stage="transcribe"><span class="pl-ico">≋</span><b>Transcribe</b><small>speech → text</small></div>
+            <div class="pl-node" data-stage="detect"><span class="pl-ico">◎</span><b>Detect claim</b><small>fact vs opinion</small></div>
+            <div class="pl-node" data-stage="search"><span class="pl-ico">⌕</span><b>Agent search</b><small>registry only</small></div>
+            <div class="pl-node" data-stage="verdict"><span class="pl-ico">✓</span><b>Correct</b><small>on screen</small></div>
+          </div>
+
+          <div class="transcript-box">
+            <div class="transcript-head"><span>LIVE TRANSCRIPT</span><span class="legend"><i class="lg v-false"></i>False <i class="lg v-misleading"></i>Misleading <i class="lg v-true"></i>Accurate <i class="lg v-opinion"></i>Opinion, not checked</span></div>
+            <p class="transcript" id="transcript"><span class="muted">The transcript builds here as the speech plays. Click a highlighted claim to jump to its fact-check.</span></p>
+            <div class="summary" id="summary" hidden></div>
+          </div>
+
+          <p class="demo-footnote">↳ Video: “President Trump's election night remarks”, ABC News, via YouTube. ClearSignal's cards are a scripted prototype synced to the clip. The checks are real and use real sources, but this page does no live transcription or web search.</p>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-section page-wrap" id="how-it-works" aria-labelledby="how-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="section-index">02</span> HOW IT WORKS</div>
+            <h2 id="how-title">From spoken word<br>to <span class="headline-accent">sourced correction.</span></h2>
+          </div>
+          <p class="section-intro">Five stages, about two and a half seconds. Click any stage to look inside.</p>
+        </div>
+
+        <div class="steps" role="tablist" aria-label="Pipeline stages">
+          <button class="step is-on" role="tab" aria-selected="true" data-step="0"><span class="step-n">01</span><b>Listen</b><small>0.0 s</small></button>
+          <button class="step" role="tab" aria-selected="false" data-step="1"><span class="step-n">02</span><b>Transcribe</b><small>+0.4 s</small></button>
+          <button class="step" role="tab" aria-selected="false" data-step="2"><span class="step-n">03</span><b>Detect</b><small>+0.8 s</small></button>
+          <button class="step" role="tab" aria-selected="false" data-step="3"><span class="step-n">04</span><b>Investigate</b><small>+2.0 s</small></button>
+          <button class="step" role="tab" aria-selected="false" data-step="4"><span class="step-n">05</span><b>Correct</b><small>+2.5 s</small></button>
+        </div>
+        <div class="latency" aria-hidden="true"><i id="latency-fill"></i></div>
+        <div class="step-detail" id="step-detail" role="tabpanel"></div>
+      </section>
+
+      <!-- HARDWARE -->
+      <section class="hardware-section" id="hardware" aria-labelledby="hw-title">
+        <div class="page-wrap hw-inner">
+          <div class="hw-copy">
+            <div class="eyebrow"><span class="section-index">03</span> FOR TV &amp; LIVE EVENTS</div>
+            <h2 id="hw-title">The microphone<br><span class="headline-accent">that fact-checks.</span></h2>
+            <p>Broadcasters and event organisers place the ClearSignal Mic on the podium. It captures clean audio, transcribes it on the device, and sends the fact-check overlay directly into the broadcast feed. No studio rebuild needed.</p>
+            <div class="hw-spec" id="hw-spec" aria-live="polite">
+              <span class="hw-spec-tag">TAP A HOTSPOT</span>
+              <h3>Explore the mic</h3>
+              <p>Select the numbered points on the microphone to see what each part does.</p>
+            </div>
+          </div>
+          <div class="hw-visual">
+            <svg viewBox="0 0 400 420" class="mic-svg" role="img" aria-label="Illustration of the ClearSignal podium microphone">
+              <defs>
+                <linearGradient id="g-metal" x1="0" x2="1"><stop offset="0" stop-color="#2b3657"/><stop offset=".5" stop-color="#4a5884"/><stop offset="1" stop-color="#1c2540"/></linearGradient>
+                <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3b60"/><stop offset="1" stop-color="#151c33"/></linearGradient>
+              </defs>
+              <ellipse cx="200" cy="392" rx="150" ry="14" fill="#17213b" opacity=".12"/>
+              <rect x="70" y="318" width="260" height="70" rx="18" fill="url(#g-base)"/>
+              <rect x="88" y="334" width="120" height="8" rx="4" fill="#3d4a73"/>
+              <rect x="88" y="350" width="80" height="6" rx="3" fill="#3d4a73"/>
+              <circle cx="290" cy="353" r="15" fill="#0f1528" stroke="#d3ef63" stroke-width="3" class="svg-led"/>
+              <path d="M200 320 C 200 250, 150 220, 170 160 S 250 90, 240 60" fill="none" stroke="url(#g-metal)" stroke-width="12" stroke-linecap="round"/>
+              <path d="M200 320 C 200 250, 150 220, 170 160 S 250 90, 240 60" fill="none" stroke="#7d8bbd" stroke-width="2" stroke-dasharray="2 7" opacity=".6"/>
+              <g transform="rotate(25 240 50)">
+                <rect x="218" y="0" width="44" height="76" rx="22" fill="#1c2540"/>
+                <rect x="224" y="8" width="32" height="54" rx="16" fill="#2b3657"/>
+                <g fill="#7d8bbd"><circle cx="232" cy="20" r="2"/><circle cx="240" cy="20" r="2"/><circle cx="248" cy="20" r="2"/><circle cx="232" cy="30" r="2"/><circle cx="240" cy="30" r="2"/><circle cx="248" cy="30" r="2"/><circle cx="232" cy="40" r="2"/><circle cx="240" cy="40" r="2"/><circle cx="248" cy="40" r="2"/><circle cx="236" cy="50" r="2"/><circle cx="244" cy="50" r="2"/></g>
+                <rect x="222" y="66" width="36" height="5" rx="2.5" fill="#d3ef63" class="svg-ring"/>
+              </g>
+              <rect x="318" y="335" width="22" height="10" rx="2" fill="#0f1528"/>
+              <rect x="318" y="352" width="22" height="10" rx="2" fill="#0f1528"/>
+              <text x="200" y="378" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#9aa6cc" letter-spacing="2">CLEARSIGNAL · CS-1</text>
+            </svg>
+            <button class="hotspot" style="left:63%;top:9%" data-hw="0" aria-label="Microphone capsule">1</button>
+            <button class="hotspot" style="left:66%;top:22%" data-hw="1" aria-label="Status light ring">2</button>
+            <button class="hotspot" style="left:38%;top:52%" data-hw="2" aria-label="Gooseneck">3</button>
+            <button class="hotspot" style="left:32%;top:80%" data-hw="3" aria-label="Edge AI base">4</button>
+            <button class="hotspot" style="left:86%;top:79%" data-hw="4" aria-label="Outputs and connectivity">5</button>
+            <div class="led-legend"><span><i class="dot g"></i>Listening</span><span><i class="dot a"></i>Checking</span><span><i class="dot r"></i>False claim flagged</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVERYWHERE -->
+      <section class="everywhere-section page-wrap" id="everywhere" aria-labelledby="ev-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="section-index">04</span> ONE ENGINE, EVERY SCREEN</div>
+            <h2 id="ev-title">Wherever a speech<br><span class="headline-accent">is watched.</span></h2>
+          </div>
+          <p class="section-intro">The same fact-checking engine runs behind every channel. Only the way the correction is shown changes.</p>
+        </div>
+        <div class="channels">
+          <article class="channel">
+            <div class="ch-visual ch-tv"><div class="mini-screen"><i class="mini-speaker"></i><span class="mini-card v-false">✕ FALSE</span></div><span class="mini-stand"></span></div>
+            <span class="ch-tag">TV · LIVE EVENTS</span>
+            <h3>ClearSignal Mic</h3>
+            <p>Our hardware mic sits on the podium and sends a split-screen overlay into the broadcast over HDMI/SDI. Built for TV channels, parliaments, debates and press conferences.</p>
+            <ul><li>Works with existing broadcast chains</li><li>Overlay styled to the channel's branding</li><li>On-device transcription, so no audio is stored</li></ul>
+          </article>
+          <article class="channel">
+            <div class="ch-visual ch-web"><div class="mini-browser"><span class="mb-bar"><i></i><i></i><i></i><b></b></span><span class="mb-video"></span><span class="mb-side"><i class="v-misleading"></i><i class="v-false"></i><i class="v-true"></i></span></div></div>
+            <span class="ch-tag">WEB · BROWSER EXTENSION</span>
+            <h3>Chrome, Edge &amp; Firefox</h3>
+            <p>The extension listens to the audio of the tab you're watching, whether a livestream, a news site or a replay, and opens a side panel with corrections, timestamped to the video.</p>
+            <ul><li>One click to turn on, per tab</li><li>Click a card to jump to the moment in the video</li><li>Works on any video site</li></ul>
+          </article>
+          <article class="channel">
+            <div class="ch-visual ch-social"><div class="mini-phone"><span class="mp-video"></span><span class="mp-sheet"><b class="v-false"></b><i></i><i></i></span></div></div>
+            <span class="ch-tag">SOCIAL MEDIA</span>
+            <h3>Feeds &amp; short videos</h3>
+            <p>On YouTube, X, TikTok, Instagram and Facebook, a small context bubble appears on the video. Tap it to see the correction and its sources without leaving the feed.</p>
+            <ul><li>Lightweight label on the video</li><li>Swipe up for the full sourced correction</li><li>Share the correction along with the clip</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="sources-section" id="sources" aria-labelledby="src-title">
+        <div class="page-wrap">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span class="section-index">05</span> THE TRUSTED SOURCE REGISTRY</div>
+              <h2 id="src-title">The agent reads the web.<br><span class="headline-accent">It only trusts the registry.</span></h2>
+            </div>
+            <p class="section-intro">The agent searches the open web but only accepts evidence from a public list of sources. An independent council maintains that list, and every change is logged and open to inspection.</p>
+          </div>
+
+          <div class="registry">
+            <div class="registry-main">
+              <div class="chips" role="group" aria-label="Filter sources by category" id="chips"></div>
+              <ul class="source-grid" id="source-grid"></ul>
+            </div>
+            <aside class="governance">
+              <h3>Who validates the list?</h3>
+              <p>A proposed <b>Independent Source Council</b>, with no seats for governments in office, parties or ClearSignal, drawing on organisations that already set standards for verification:</p>
+              <ul class="council">
+                <li><b>IFCN</b><span>International Fact-Checking Network, Code of Principles</span></li>
+                <li><b>EFCSN</b><span>European Fact-Checking Standards Network</span></li>
+                <li><b>UNESCO</b><span>Media &amp; information literacy programmes</span></li>
+                <li><b>Academia</b><span>Rotating panel of university researchers</span></li>
+              </ul>
+              <h4>A source gets in if it…</h4>
+              <ol class="criteria">
+                <li>Publishes its methodology and data</li>
+                <li>Has a public corrections policy</li>
+                <li>Is primary (official statistics, court records, peer-reviewed work) or certified (IFCN / EFCSN signatory)</li>
+                <li>Is re-reviewed every 12 months</li>
+              </ol>
+              <div class="rejected">
+                <span>IGNORED BY THE AGENT</span>
+                <p><s>anonymous blogs</s> <s>social posts</s> <s>partisan sites</s> <s>content farms</s> <s>AI-generated pages</s></p>
+              </div>
+              <p class="unsure"><b>Nothing in the registry?</b> The agent says <em>“Unverified, no reliable source yet”</em>. It never guesses.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINCIPLES -->
+      <section class="principles-section page-wrap" aria-labelledby="principles-title">
+        <div class="eyebrow"><span class="section-index">06</span> OUR SAFEGUARDS</div>
+        <h2 id="principles-title">We add context.<br><span class="headline-accent">We never mute anyone.</span></h2>
+        <div class="principles">
+          <article><span>A</span><h3>Every verdict is sourced</h3><p>No source, no verdict. Each correction links to the original document so viewers can check it for themselves.</p></article>
+          <article><span>B</span><h3>Opinions are left alone</h3><p>“This is an embarrassment” is an opinion. ClearSignal only checks factual claims that can be verified.</p></article>
+          <article><span>C</span><h3>Confidence on display</h3><p>Each card shows how confident the agent is. Low-confidence cases go to human fact-checkers before anything is published.</p></article>
+          <article><span>D</span><h3>Same rules for everyone</h3><p>Every speaker, party and country is checked against the same registry with the same method. Accuracy stats are published every quarter.</p></article>
+        </div>
+      </section>
+
+      <section class="cta-section page-wrap">
+        <div class="cta-box">
+          <h2>Make the next debate<br>the most honest one yet.</h2>
+          <p>ClearSignal: live speech, live facts, sources you can check.</p>
+          <a class="button button-light" href="#demo">Replay the demo <span aria-hidden="true">↺</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-wrap">
+      <a class="brand" href="#top" aria-label="ClearSignal home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>clear<span class="brand-light">signal</span></span>
+      </a>
+      <p>Concept prototype. The video belongs to its publisher. ClearSignal is not affiliated with the organisations listed.</p>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>

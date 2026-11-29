@@ -127,8 +127,8 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 
 /* ============== DEMO ENGINE ============== */
 const demo = {
-  source: location.protocol === "file:" ? "sim" : "video",
-  mode: "tv",
+  source: "sim", // the animated version always works; the real clip is one click away
+  mode: "browser",
   events: [], idx: 0, lastT: -1, playing: false,
   simT: 0, raf: 0, lastFrame: 0,
   player: null, ytReady: false, ytFailed: false, poll: 0,
@@ -436,96 +436,49 @@ $$("[data-source]").forEach((b) => b.addEventListener("click", () => {
 
 /* ---- Viewing modes ---- */
 const MODE_CAPTIONS = {
-  tv: "TV: the ClearSignal mic feeds the broadcaster's overlay, so corrections share the screen with the speech.",
-  browser: "Web: the browser extension listens to the tab's audio and opens a side panel of fact-checks.",
-  social: "Social: a context sheet slides up over the video in the feed. Tap for sources."
+  browser: "Web: you installed the extension, and fact-checks open in a side panel next to the video.",
+  social: "Social: with the extension installed, a correction sheet slides up over the video in your feed.",
+  tv: "TV: the channel chose to use the ClearSignal mic, and corrections share the screen with the speech."
 };
 $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
   demo.mode = b.dataset.mode;
   el.device.dataset.mode = demo.mode;
   $$("[data-mode]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
-  $("#mode-caption").textContent = MODE_CAPTIONS[demo.mode];
+  $("#mode-caption").textContent = demo.on ? MODE_CAPTIONS[demo.mode] : OFF_CAPTION;
 }));
+
+/* ---- Opt-in switch: the viewer decides ---- */
+const OFF_CAPTION = "ClearSignal is off: no extension, no overlay. The video plays exactly as published.";
+demo.on = true;
+function setOn(on) {
+  demo.on = on;
+  el.device.classList.toggle("cs-off", !on);
+  $("#off-note").hidden = on;
+  const sw = $("#cs-switch");
+  sw.classList.toggle("is-on", on); sw.setAttribute("aria-checked", String(on));
+  $("span", sw).textContent = on ? "ON" : "OFF";
+  $("#mode-caption").textContent = on ? MODE_CAPTIONS[demo.mode] : OFF_CAPTION;
+}
+$("#cs-switch").addEventListener("click", () => setOn(!demo.on));
+
+const big = $("#big-switch");
+big.addEventListener("click", () => {
+  const on = !big.classList.contains("is-on");
+  big.classList.toggle("is-on", on); big.setAttribute("aria-checked", String(on));
+  $("#big-switch-label").innerHTML = on ? "<b>ON</b>: you see corrections next to the video" : "<b>OFF</b>: the video, exactly as published";
+});
 
 /* init demo */
 buildEvents();
 resetState();
-if (demo.source === "sim") {
-  el.sim.hidden = false;
-  $$("[data-source]").forEach((b) => { const on = b.dataset.source === "sim"; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
-} else {
-  // load the player when the demo comes near the viewport
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (demo.source === "video") loadYouTube(); }
-  }, { rootMargin: "400px" });
-  io.observe(el.device);
-}
-
-/* ============== HOW IT WORKS ============== */
-const STEPS = [
-  {
-    h: "Listen",
-    p: "Audio comes from the ClearSignal Mic on the podium (TV and live events) or from the tab or app playing the video (extension and social). A beamforming array keeps the speaker's voice and filters out crowd noise.",
-    li: ["Podium mic, browser tab audio, or social video audio", "Speaker separation for debates with several voices", "Audio is processed as a stream and never stored"],
-    io: `<span class="io-label">INPUT → OUTPUT</span><span class="k">audio_stream</span> 16kHz mono · 20ms frames
-<span class="k">speaker</span>  <span class="s">"Donald Trump"</span> (diarised)
-<span class="k">noise</span>    crowd −18dB suppressed`
-  },
-  {
-    h: "Transcribe",
-    p: "On-device speech-to-text turns each phrase into text within a few hundred milliseconds. The transcript appears live and is the input for everything that follows.",
-    li: ["Streaming speech recognition in 40+ languages", "Timestamped word by word", "Word error rate under 5% on political speech"],
-    io: `<span class="io-label">OUTPUT</span>{
-  <span class="k">"t"</span>: <span class="n">6.6</span>,
-  <span class="k">"text"</span>: <span class="s">"Frankly, we did win this election."</span>,
-  <span class="k">"latency_ms"</span>: <span class="n">320</span>
-}`
-  },
-  {
-    h: "Detect the claim",
-    p: "A classifier separates checkable factual claims from opinions, promises and rhetoric. Only factual claims go on to the agent, which is why “This is an embarrassment” is never fact-checked.",
-    li: ["Fact, opinion, intent or question", "Extracts the topic, entities and the exact claim", "Matches claims already checked earlier for an instant answer"],
-    io: `<span class="io-label">CLASSIFICATION</span><span class="s">"Frankly, we did win this election."</span>
-  → <span class="r">FACTUAL CLAIM</span> · topic: 2020 result
-<span class="s">"This is an embarrassment to our country."</span>
-  → <span class="n">OPINION</span> · skipped`
-  },
-  {
-    h: "Investigate",
-    p: "An AI agent turns the claim into search queries and reads the web in parallel. It only accepts evidence from domains in the Trusted Source Registry. Everything else is discarded, however popular it is.",
-    li: ["Parallel web search and page reading", "Registry filter: UN, statistics offices, courts, certified fact-checkers…", "At least 2 independent trusted sources needed for a verdict"],
-    io: `<span class="io-label">AGENT TRACE</span><span class="s">✓ archives.gov</span>   306–232 electoral votes
-<span class="s">✓ fec.gov</span>        official 2020 results
-<span class="r">✕ patriot-news…</span> not in registry
-<span class="r">✕ youtube.com</span>    not in registry`
-  },
-  {
-    h: "Correct, on screen",
-    p: "A verdict card appears next to the speech: False, Misleading, Accurate or Unverified. It includes a one-sentence correction, the source links and a confidence score. Low-confidence cases go to a human fact-checker first.",
-    li: ["Shown next to the speaker, never covering them", "Sources one click away", "Confidence below 85% goes to human review"],
-    io: `<span class="io-label">CARD</span><span class="r">✕ FALSE</span> · confidence 99% · 2.4s
-Final certified result: Biden 306,
-Trump 232. Popular vote margin ≈ 7M.
-<span class="k">sources</span>: archives.gov, fec.gov`
-  }
-];
-function showStep(k) {
-  $$(".step").forEach((b, j) => { b.classList.toggle("is-on", j === k); b.setAttribute("aria-selected", String(j === k)); });
-  $("#latency-fill").style.width = ((k + 1) / STEPS.length) * 100 + "%";
-  const s = STEPS[k], d = $("#step-detail");
-  d.innerHTML = `<div><h3>${s.h}</h3><p>${s.p}</p><ul>${s.li.map((x) => `<li>${x}</li>`).join("")}</ul></div><pre class="io">${s.io}</pre>`;
-  d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
-}
-$$(".step").forEach((b) => b.addEventListener("click", () => showStep(+b.dataset.step)));
-showStep(0);
+el.sim.hidden = false;
 
 /* ============== HARDWARE ============== */
 const HW = [
-  { tag: "01 · CAPSULE", h: "Beamforming mic array", p: "Four MEMS microphones focus on the speaker and cut out crowd and room noise, so transcription stays accurate in noisy halls and outdoor rallies." },
-  { tag: "02 · LIGHT RING", h: "Status you can see", p: "Green: listening. Amber: checking a claim. Red: a false claim was flagged. The audience and the speaker both know the speech is being fact-checked." },
-  { tag: "03 · GOOSENECK", h: "Fits any podium", p: "A standard gooseneck and XLR passthrough, so it replaces or sits beside the existing podium mic. The sound engineer keeps the original audio feed." },
-  { tag: "04 · BASE", h: "Edge AI, on the device", p: "A built-in AI chip runs speech-to-text and claim detection locally, in 40+ languages. Only the text of a claim is sent to the agent. Audio never leaves the mic." },
-  { tag: "05 · OUTPUTS", h: "Plugs into the broadcast", p: "HDMI and SDI out with a ready-made fact-check overlay for TV control rooms, plus Wi-Fi, 5G and Ethernet so cards also reach the website and social channels." }
+  { tag: "1 · MICROPHONE", h: "Hears only the speaker", p: "A directional mic array focuses on the person at the podium and filters out crowd noise." },
+  { tag: "2 · STATUS LIGHT", h: "Everyone can see it", p: "Green: listening. Amber: checking a claim. Red: a false claim was flagged." },
+  { tag: "3 · ON-DEVICE AI", h: "Audio stays in the mic", p: "Speech-to-text runs inside the base. Only the text of a claim is sent to be checked." },
+  { tag: "4 · OUTPUT", h: "Plugs into the broadcast", p: "HDMI/SDI output sends a ready-made fact-check overlay to the TV control room." }
 ];
 $$(".hotspot").forEach((b) => b.addEventListener("click", () => {
   const k = +b.dataset.hw, s = HW[k], box = $("#hw-spec");

@@ -127,7 +127,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 
 /* ============== DEMO ENGINE ============== */
 const demo = {
-  source: "sim", // the animated version always works; the real clip is one click away
+  source: location.protocol === "file:" ? "sim" : "video", // real clip by default; animated version is the fallback
   mode: "browser",
   events: [], idx: 0, lastT: -1, playing: false,
   simT: 0, raf: 0, lastFrame: 0,
@@ -139,7 +139,7 @@ const el = {
   device: $("#device"), caption: $("#live-caption"), alert: $("#screen-alert"), consoleBox: $("#agent-console"),
   feed: $("#feed"), empty: $("#feed-empty"), status: $("#status-pill"), clock: $("#clip-clock"),
   transcript: $("#transcript"), summary: $("#summary"), playBtn: $("#play-btn"), sim: $("#sim-stage"),
-  notice: $("#video-notice"), simLed: $("#sim-led"), yt: $("#yt-player")
+  notice: $("#video-notice"), simLed: $("#sim-led"), poster: $("#video-poster"), yt: $("#yt-player")
 };
 
 function buildEvents() {
@@ -337,8 +337,14 @@ function play() {
     if (demo.simT > (CLIP.end - CLIP.start) + 1) { demo.simT = 0; resetState(); }
     demo.lastFrame = performance.now();
     demo.raf = requestAnimationFrame(simLoop);
-  } else if (demo.player && demo.ytReady) {
-    demo.player.playVideo();
+  } else {
+    if (demo.player && demo.ytReady) demo.player.playVideo();
+    // watchdog: if the video hasn't started after 8 s, fall back to the animation (no black screen)
+    clearTimeout(demo.watch);
+    demo.watch = setTimeout(() => {
+      const st = demo.player && demo.player.getPlayerState ? demo.player.getPlayerState() : -1;
+      if (demo.source === "video" && demo.playing && st !== 1) ytFail("The video didn't start in your browser, so here is the animated version.");
+    }, 8000);
   }
 }
 function pause() {
@@ -364,9 +370,9 @@ function loadYouTube() {
   window.onYouTubeIframeAPIReady = createPlayer;
   const s = document.createElement("script");
   s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = () => ytFail("The YouTube player couldn't load. Switched to the simulation.");
+  s.onerror = () => ytFail("The YouTube player couldn't load. Showing the animated version instead.");
   document.head.appendChild(s);
-  setTimeout(() => { if (!demo.ytReady && demo.source === "video") ytFail("The YouTube player is taking too long. Switched to the simulation."); }, 9000);
+  setTimeout(() => { if (!demo.ytReady && demo.source === "video") ytFail("The YouTube player is taking too long. Showing the animated version instead."); }, 9000);
 }
 function createPlayer() {
   if (demo.player) return;
@@ -376,10 +382,11 @@ function createPlayer() {
     playerVars: { start: CLIP.start, end: CLIP.end, rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, iv_load_policy: 3 },
     events: {
       onReady: () => { demo.ytReady = true; el.yt = $("#yt-player"); if (demo.playing) demo.player.playVideo(); },
-      onError: () => ytFail("This video can't be embedded here. Switched to the simulation."),
+      onError: () => ytFail("This video can't be embedded here. Showing the animated version instead."),
       onStateChange: (e) => {
         const S = YT.PlayerState;
         if (e.data === S.PLAYING) {
+          clearTimeout(demo.watch); el.poster.hidden = true;
           if (!demo.playing) { demo.playing = true; el.playBtn.classList.add("is-playing"); $(".play-icon", el.playBtn).textContent = "❚❚"; $(".play-label", el.playBtn).textContent = "Pause"; }
           startPoll();
         } else if (e.data === S.PAUSED) {
@@ -413,6 +420,8 @@ function setSource(src) {
   demo.source = src;
   $$("[data-source]").forEach((b) => { const on = b.dataset.source === src; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
   el.sim.hidden = src !== "sim";
+  el.poster.hidden = src !== "video" || (demo.player && demo.player.getPlayerState && demo.player.getPlayerState() !== 5 && demo.player.getPlayerState() !== -1);
+  clearTimeout(demo.watch);
   const iframe = $(".video-wrap iframe");
   if (iframe) iframe.style.visibility = src === "sim" ? "hidden" : "visible";
   resetState(); demo.simT = 0;
@@ -471,7 +480,12 @@ big.addEventListener("click", () => {
 /* init demo */
 buildEvents();
 resetState();
-el.sim.hidden = false;
+$$("[data-source]").forEach((b) => { const on = b.dataset.source === demo.source; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+el.sim.hidden = demo.source !== "sim";
+el.poster.hidden = demo.source !== "video";
+el.poster.style.backgroundImage = `url(https://i.ytimg.com/vi/${CLIP.videoId}/hqdefault.jpg)`;
+el.poster.addEventListener("click", play);
+if (demo.source === "video") loadYouTube();
 
 /* ============== HARDWARE ============== */
 const HW = [
